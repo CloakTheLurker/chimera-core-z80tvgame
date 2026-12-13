@@ -131,6 +131,31 @@ else
 	report "package:key-names" SKIP "needs CHIMERA_ROOT, whose source names the keys Chimera knows"
 fi
 
+# Chimera's package contract checks, on a folder holding only this
+# package (CSX: mono build/Chimera.TestPackages.exe; upstream: the
+# native test-packages binary)
+if [ -n "$chimera_root" ] && [ -f "$chimera_root/build/Cores/z80tvgame.chimeraCore" ]; then
+	mkdir -p "$work/pkgcheck"
+	cp "$chimera_root/build/Cores/z80tvgame.chimeraCore" "$work/pkgcheck/"
+	if [ -f "$chimera_root/build/Chimera.TestPackages.exe" ] && command -v mono > /dev/null; then
+		( cd "$chimera_root" && LD_LIBRARY_PATH="$chimera_root/build/dll:$chimera_root/build" timeout 300 mono "$chimera_root/build/Chimera.TestPackages.exe" "$work/pkgcheck" > "$work/pkgcheck.log" 2>&1 )
+		pkgstat=$?
+	elif [ -x "$chimera_root/build/meson-linux/source/ui/test-packages" ]; then
+		CHIMERA_CORES_DIR="$work/pkgcheck" timeout 300 "$chimera_root/build/meson-linux/source/ui/test-packages" > "$work/pkgcheck.log" 2>&1
+		pkgstat=$?
+	else
+		pkgstat=77
+	fi
+	if [ "$pkgstat" = 77 ]; then
+		report "package:contract" SKIP "no test-packages checker is built in this Chimera checkout"
+	else
+		check "package:contract" "Chimera's test-packages checks pass on this package alone ($(grep -c '^PASS' "$work/pkgcheck.log" 2>/dev/null) passes, $(grep -c '^FAIL' "$work/pkgcheck.log" 2>/dev/null) failures)" \
+			sh -c "[ $pkgstat = 0 ] && ! grep -q '^FAIL' '$work/pkgcheck.log' && [ $(grep -c '^PASS' "$work/pkgcheck.log") -ge 20 ]"
+	fi
+else
+	report "package:contract" SKIP "needs CHIMERA_ROOT with build/Cores/z80tvgame.chimeraCore (build the package first)"
+fi
+
 nat idle t --frames 300 --report 25 --dump-domain RAM "$work/idle.ram"
 check "prog:runs" "the test program runs: it counted $(r "$work/idle.ram" loops) loops in 300 frames, detected chip $(r "$work/idle.ram" chip) (8255), VRAM readback $(r "$work/idle.ram" vram), with $(pictures "$work/idle.out") different pictures in 12 reports, at $(size "$work/idle.out")" \
 	sh -c "[ '$(r "$work/idle.ram" loops)' -ge 100 ] && [ '$(r "$work/idle.ram" chip)' = 0 ] && [ '$(r "$work/idle.ram" vram)' = 165 ] && [ '$(r "$work/idle.ram" pad0)' = 255 ] && [ $(pictures "$work/idle.out") -ge 5 ] && [ '$(size "$work/idle.out")' = 176x226 ]"

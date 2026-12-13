@@ -99,10 +99,16 @@ runner's; the trace leg compares the window's Trace Logger output with
 the harness runner's trace word for word, and SKIPs with its reason on a
 frontend whose Lua has no trace library.
 
-Chimera's own checks of a package:
+Chimera's own checks of a package (the gate's `package:contract` leg
+runs these on a folder holding only this package):
 
 ```sh
+# CSX checkout: mono, the folder as the argument
+LD_LIBRARY_PATH=<chimera>/build/dll:<chimera>/build mono <chimera>/build/Chimera.TestPackages.exe <folder with the package>
+# upstream Chimera: the native binary, the folder in the environment
 CHIMERA_CORES_DIR=<folder with the package> <chimera>/build/meson-linux/source/ui/test-packages
 ```
 
-run in the Chimera checkout.
+run in the Chimera checkout. On CSX the frontend test above also needs
+a short `TMPDIR` (the socket path CSX opens is capped at 108
+characters): `TMPDIR=/tmp bash tests/run-frontend.sh ...`.
