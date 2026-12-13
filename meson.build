@@ -1,4 +1,4 @@
-# chimera-core-z80tvg: the Z80 TV Game (and TV Game 2) in miniBox's
+# chimera-core-z80tvgame: the Z80 TV Game (and TV Game 2) in miniBox's
 # sandbox, as a Chimera core.
 #
 # The machine is written for this repository (waterbox/cinterface.cpp)
@@ -14,7 +14,7 @@
 #
 # Both flavours compile the SAME sources; only emulibc.h differs
 # (waterbox/native-shim for the reference).
-project('chimera-core-z80tvg', ['c', 'cpp'],
+project('chimera-core-z80tvgame', ['c', 'cpp'],
   default_options: ['c_std=gnu11', 'cpp_std=gnu++17', 'optimization=2', 'debug=false', 'warning_level=0'])
 
 mb = get_option('minibox_dir')

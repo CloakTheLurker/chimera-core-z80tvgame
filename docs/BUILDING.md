@@ -10,7 +10,7 @@ Chimera on Linux and on Windows.
   (Chimera's `AGENTS.md`, "Build"). Below, `<miniBox>` is its
   `extern/chimera-common-minibox` folder.
 - On this machine: WSL (Ubuntu), with this checkout reached as
-  `/mnt/c/Users/admin/Documents/AIOpenChamber/Chimera Dev/chimera-core-z80tvg`
+  `/mnt/c/Users/admin/Documents/AIOpenChamber/Chimera Dev/chimera-core-z80tvgame`
   - quote the path everywhere, it has spaces. `core.autocrlf=false` must hold
   in this repo, or the `.sh` scripts arrive with CRLF endings and dash
   refuses them.

@@ -1,4 +1,4 @@
-# chimera-core-z80tvg
+# chimera-core-z80tvgame
 
 The Z80 TV Game (Mr. Isizu's 1987 homebrew console) and the
 Z80 TV Game 2 as cores for Chimera
