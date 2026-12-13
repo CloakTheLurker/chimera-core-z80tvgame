@@ -160,6 +160,31 @@ nat idle t --frames 300 --report 25 --dump-domain RAM "$work/idle.ram"
 check "prog:runs" "the test program runs: it counted $(r "$work/idle.ram" loops) loops in 300 frames, detected chip $(r "$work/idle.ram" chip) (8255), VRAM readback $(r "$work/idle.ram" vram), with $(pictures "$work/idle.out") different pictures in 12 reports, at $(size "$work/idle.out")" \
 	sh -c "[ '$(r "$work/idle.ram" loops)' -ge 100 ] && [ '$(r "$work/idle.ram" chip)' = 0 ] && [ '$(r "$work/idle.ram" vram)' = 165 ] && [ '$(r "$work/idle.ram" pad0)' = 255 ] && [ $(pictures "$work/idle.out") -ge 5 ] && [ '$(size "$work/idle.out")' = 176x226 ]"
 
+# the same program as Intel HEX (Isizu distributes his games that way,
+# and both other emulators load them): flattened to the same ROM image,
+# by extension and by content sniff alike
+python3 - "$progs/testprog.bin" "$progs/testprog.hex" "$progs/testprog-sniff.bin" <<'PY'
+import sys
+data = open(sys.argv[1], 'rb').read()
+out = []
+for i in range(0, len(data), 16):
+    chunk = data[i:i + 16]
+    rec = bytes([len(chunk), (i >> 8) & 0xff, i & 0xff, 0]) + chunk
+    rec += bytes([(-sum(rec)) & 0xff])
+    out.append(':' + rec.hex().upper())
+out.append(':00000001FF')
+hextext = ('\n'.join(out) + '\n').encode()
+open(sys.argv[2], 'wb').write(hextext)
+open(sys.argv[3], 'wb').write(hextext)
+PY
+folder hx "$progs/testprog.hex"
+folder hs "$progs/testprog-sniff.bin"
+nat hx hx --frames 300 --report 25 --dump-domain RAM "$work/hx.ram"
+nat hs hs --frames 300 --report 25 --dump-domain RAM "$work/hs.ram"
+stream "$work/hx.out" > "$work/hx.stream"; stream "$work/hs.out" > "$work/hs.stream"; stream "$work/idle.out" > "$work/idle.stream"
+check "prog:hex-loads" "the test program as Intel HEX loads to the same ROM image as the binary: the .hex and the sniffed .bin runs print the idle run's digests (detected chip $(r "$work/hx.ram" chip), VRAM readback $(r "$work/hx.ram" vram))" \
+	sh -c "cmp -s '$work/idle.stream' '$work/hx.stream' && cmp -s '$work/idle.stream' '$work/hs.stream' && [ '$(r "$work/hx.ram" chip)' = 0 ] && [ '$(r "$work/hx.ram" vram)' = 165 ]"
+
 # each P1 button held alone from frame 60; the accumulated pressed bits
 # at $8005: Up 1, Down 2, Left 4, Right 8, Fire 16, Start 32
 : > "$work/buttons.txt"
@@ -346,6 +371,14 @@ python3 -c "open('$work/big.bin','wb').write(b'x' * 0x8001)"
 folder big "$work/big.bin"
 nat big big --frames 1
 check "refused:too-long" "a file longer than a 32 KB cartridge is refused, and says so" grep -q "Init failed.*error.too_long" "$work/big.out" "$work/big.err"
+printf ':020000040001F9\n:100000000102030405060708090A0B0C0D0E0F1069\n:00000001FF\n' > "$work/badhex.hex"
+folder badhex "$work/badhex.hex"
+nat badhex badhex --frames 1
+check "refused:bad-hex" "an Intel HEX file whose data record checksum is wrong is refused, and says so" grep -q "Init failed.*error.bad_hex" "$work/badhex.out" "$work/badhex.err"
+printf ':020000040001F9\n:100000000102030405060708090A0B0C0D0E0F1068\n:00000001FF\n' > "$work/toofar.hex"
+folder toofar "$work/toofar.hex"
+nat toofar toofar --frames 1
+check "refused:hex-too-long" "an Intel HEX file registering data past the 32 KB cartridge (linear base 0x10000) is refused as too long, and says so" grep -q "Init failed.*error.too_long" "$work/toofar.out" "$work/toofar.err"
 
 # ------------------------------------------------- Chimera's engine
 runner="$chimera_root/build/dll/chimera-run"
@@ -374,7 +407,7 @@ fi
 
 # ------------------------------------------------- the programs of yours
 found=0
-for g in "$games"/*.bin "$games"/*.rom; do
+for g in "$games"/*.bin "$games"/*.rom "$games"/*.hex "$games"/*.ihx; do
 	[ -f "$g" ] || continue
 	found=1
 	n="$(basename "$g")"

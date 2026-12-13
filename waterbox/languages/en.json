@@ -1,6 +1,7 @@
 {
 	"texts": {
 		"common.a_saved_data_file_is_identified": "a saved-data file is identified by its extension, .sav.",
+		"error.bad_hex": "'%1' is not a well-formed Intel HEX file (a bad record, checksum or record type).",
 		"error.no_file": "No program file (.ROM/.BIN) is in the project.",
 		"error.not_read": "The program '%1' could not be read.",
 		"error.too_long": "'%1' is %2 bytes, longer than a Z80 TV Game cartridge can be (%3 bytes).",
@@ -12,6 +13,6 @@
 		"setting.lowpass": "Low-pass filter",
 		"setting.lowpass.about": "Softens the 1-bit speaker sound with a one-pole low-pass filter (about 1.5 kHz). It shapes a project's sound, so a movie records it; turn it off for the machine's raw square edges.",
 		"slot.game": "Program (.ROM/.BIN)",
-		"slot.game.help": "A Z80 TV Game cartridge image: a raw binary loaded at $0000 (32 KB at most)."
+		"slot.game.help": "A Z80 TV Game cartridge image: a raw binary loaded at $0000 (32 KB at most), or the same program as an Intel HEX file (.HEX/.IHX)."
 	}
 }

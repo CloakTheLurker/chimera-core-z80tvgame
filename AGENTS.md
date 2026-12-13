@@ -122,6 +122,11 @@ purpose once and seen to fail.
   sound; its state is plain guest memory (in savestates), it is
   read at `Init` only, and a movie records it like every setting.
   Off is the raw 1-bit level.
+- ROMs load as raw `.rom`/`.bin` or as Intel HEX (`.hex`/`.ihx`,
+  or sniffed): Isizu distributes HEX, and both other emulators
+  load it. Records are checksum-checked (types 00/01/02/04);
+  a bad record refuses with `error.bad_hex`, data past $7FFF
+  with `error.too_long`, like an oversize binary.
 
 ## What is the owner's to decide
 

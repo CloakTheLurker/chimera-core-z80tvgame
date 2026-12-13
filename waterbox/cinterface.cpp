@@ -748,6 +748,132 @@ static void *read_file(const char *name, long *size)
 	return data;
 }
 
+// ---- Intel HEX loading ---------------------------------------------------
+// Isizu distributes his games as Intel HEX as well as binary, and both
+// eZ80TVGAME (CSP's hex2bin) and vdmgr load them: accept .hex/.ihx
+// (or a sniffed ':' record start) and flatten to the ROM image at
+// $0000, $FF-padded like a short binary. Records are checksum-checked;
+// types 00/01/02/04 are understood, the rest are refused by name.
+static int HexVal(int c)
+{
+	if (c >= '0' && c <= '9')
+		return c - '0';
+	if (c >= 'A' && c <= 'F')
+		return c - 'A' + 10;
+	if (c >= 'a' && c <= 'f')
+		return c - 'a' + 10;
+	return -1;
+}
+
+static bool HasHexExtension(const char *name)
+{
+	const size_t n = strlen(name);
+	if (n < 4)
+		return false;
+	const char *e = name + n - 4;
+	return (e[0] == '.' && (e[1] == 'h' || e[1] == 'H') && (e[2] == 'e' || e[2] == 'E') && (e[3] == 'x' || e[3] == 'X')) ||
+		(e[0] == '.' && (e[1] == 'i' || e[1] == 'I') && (e[2] == 'h' || e[2] == 'H') && (e[3] == 'x' || e[3] == 'X'));
+}
+
+static bool SniffsAsHex(const uint8_t *data, long size)
+{
+	long i = 0;
+	while (i < size && (data[i] == ' ' || data[i] == '\t' || data[i] == '\r' || data[i] == '\n'))
+		++i;
+	return i + 2 < size && data[i] == ':' && HexVal(data[i + 1]) >= 0 && HexVal(data[i + 2]) >= 0;
+}
+
+enum HexResult { HEX_OK, HEX_BAD, HEX_TOO_LONG, HEX_EMPTY };
+
+// Parses data into rom (already $FF-filled). *tooLongSize is the
+// effective image size when HEX_TOO_LONG is returned.
+static HexResult ParseHex(const uint8_t *data, long size, uint8_t *rom, long *tooLongSize)
+{
+	uint32_t base = 0;
+	bool sawData = false, sawEof = false;
+	long i = 0;
+	while (i < size)
+	{
+		while (i < size && (data[i] == '\r' || data[i] == '\n' || data[i] == ' ' || data[i] == '\t'))
+			++i;
+		if (i >= size)
+			break;
+		if (data[i] != ':')
+			return HEX_BAD;
+		++i;
+		// one record: ll aaaa tt [data] cc, hex pairs to end of line
+		uint8_t rec[300];
+		int n = 0;
+		while (i < size && data[i] != '\n' && data[i] != '\r')
+		{
+			if (data[i] == ' ' || data[i] == '\t')
+			{
+				++i;
+				continue;
+			}
+			if (i + 1 >= size)
+				return HEX_BAD;
+			int hi = HexVal(data[i]), lo = HexVal(data[i + 1]);
+			if (hi < 0 || lo < 0 || n >= (int)sizeof rec)
+				return HEX_BAD;
+			rec[n++] = (uint8_t)((hi << 4) | lo);
+			i += 2;
+		}
+		if (n < 5)
+			return HEX_BAD;
+		const int count = rec[0];
+		if (n != count + 5)
+			return HEX_BAD;
+		unsigned sum = 0;
+		for (int k = 0; k < n; ++k)
+			sum += rec[k];
+		if ((sum & 0xff) != 0)
+			return HEX_BAD;
+		const uint32_t addr = ((uint32_t)rec[1] << 8) | rec[2];
+		const uint8_t type = rec[3];
+		const uint8_t *payload = rec + 4;
+		switch (type)
+		{
+		case 0x00:
+		{
+			uint32_t at = base + addr;
+			if (count > 0 && at + (uint32_t)count - 1 > 0x7fff)
+			{
+				*tooLongSize = (long)(at + (uint32_t)count);
+				return HEX_TOO_LONG;
+			}
+			for (int k = 0; k < count; ++k)
+				rom[at + k] = payload[k];
+			if (count > 0)
+				sawData = true;
+			break;
+		}
+		case 0x01:
+			sawEof = true;
+			break;
+		case 0x02:
+			if (count != 2)
+				return HEX_BAD;
+			base = (((uint32_t)payload[0] << 8) | payload[1]) << 4;
+			break;
+		case 0x04:
+			if (count != 2)
+				return HEX_BAD;
+			base = (((uint32_t)payload[0] << 8) | payload[1]) << 16;
+			break;
+		default:
+			return HEX_BAD;
+		}
+		if (sawEof)
+			break;
+	}
+	if (!sawEof)
+		return HEX_BAD;
+	if (!sawData)
+		return HEX_EMPTY;
+	return HEX_OK;
+}
+
 // ---- flat bus access for the debugger domains --------------------------
 
 static uint8_t BusRead32(int64_t addr)
@@ -840,15 +966,39 @@ ECL_EXPORT int Init(void)
 		free(bin);
 		return 0;
 	}
-	if (size > kRomSize)
-	{
-		snprintf(g_loadError, sizeof g_loadError, "error.too_long" TEXT_ARG "%s" TEXT_ARG "%ld" TEXT_ARG "%d", gameName, size, kRomSize);
-		free(bin);
-		return 0;
-	}
 	memset(g_machine.rom, 0xff, sizeof g_machine.rom);
-	memcpy(g_machine.rom, bin, (size_t)size);
-	free(bin);
+	if (HasHexExtension(gameName) || SniffsAsHex(bin, size))
+	{
+		long tooLong = 0;
+		HexResult hr = ParseHex(bin, size, g_machine.rom, &tooLong);
+		free(bin);
+		if (hr == HEX_BAD)
+		{
+			snprintf(g_loadError, sizeof g_loadError, "error.bad_hex" TEXT_ARG "%s", gameName);
+			return 0;
+		}
+		if (hr == HEX_TOO_LONG)
+		{
+			snprintf(g_loadError, sizeof g_loadError, "error.too_long" TEXT_ARG "%s" TEXT_ARG "%ld" TEXT_ARG "%d", gameName, tooLong, kRomSize);
+			return 0;
+		}
+		if (hr == HEX_EMPTY)
+		{
+			snprintf(g_loadError, sizeof g_loadError, "error.too_short" TEXT_ARG "%s" TEXT_ARG "0", gameName);
+			return 0;
+		}
+	}
+	else
+	{
+		if (size > kRomSize)
+		{
+			snprintf(g_loadError, sizeof g_loadError, "error.too_long" TEXT_ARG "%s" TEXT_ARG "%ld" TEXT_ARG "%d", gameName, size, kRomSize);
+			free(bin);
+			return 0;
+		}
+		memcpy(g_machine.rom, bin, (size_t)size);
+		free(bin);
+	}
 	// read at Init only (a movie records it like every setting);
 	// ResetMachine does not clear it, and Init re-reads it here
 	g_machine.lowPass = wbx_setting_bool("lowPass", 1) != 0;

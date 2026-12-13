@@ -20,8 +20,10 @@ declarations Chimera reads (buttons, machines, file types).
 - The picture is 176x226 taken from video RAM at the frame's end
   (the video circuit free-runs against the CPU, so nothing
   software can observe depends on the beam), aspect 140:113.
-  ROMs are raw `.rom`/`.bin` images of at most 32 KB, loaded at
-  $0000; there is no firmware.
+  ROMs are raw `.rom`/`.bin` images of at most 32 KB loaded at
+  $0000, or the same program as an Intel HEX file (`.hex`/`.ihx`,
+  as Isizu distributes his games; checksummed records, flattened
+  to the same image); there is no firmware.
 - Sound is the speaker level sampled by cycle time at 32,768 Hz,
   with a one-pole low-pass filter (about 1.5 kHz) as the
   `lowPass` project setting, on by default; turn it off for the
@@ -66,9 +68,10 @@ what it covers, and say in the commit what it printed.
 
 ## Status
 
-Built and gated. The gate ends 40 passed, 0 failed, 1 skipped
+Built and gated. The gate ends 44 passed, 0 failed, 1 skipped
 (the key-name check needs a `key_codes.inc` CSX does not carry);
 the frontend test ends 7 passed under CSX, including the Trace
-Logger leg. Five local games run through both runners, Isizu's
-PIO build among them. Publishing and the roster row in Chimera
-are the owner's to decide.
+Logger leg. Six local games run through both runners, Isizu's
+PIO build and his Scramble Attacker as Intel HEX among them.
+Publishing and the roster row in Chimera are the owner's to
+decide.

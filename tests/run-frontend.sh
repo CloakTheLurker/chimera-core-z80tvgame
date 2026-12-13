@@ -218,7 +218,7 @@ fi
 
 # ---- the programs of yours
 found=0
-for g in "$root/tests/games-local"/*.bin "$root/tests/games-local"/*.rom; do
+for g in "$root/tests/games-local"/*.bin "$root/tests/games-local"/*.rom "$root/tests/games-local"/*.hex "$root/tests/games-local"/*.ihx; do
 	[ -f "$g" ] || continue
 	found=1
 	n="$(basename "$g")"

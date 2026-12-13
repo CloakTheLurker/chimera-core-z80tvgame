@@ -8,7 +8,9 @@
    "max": 1,
    "formats": [
     "rom",
-    "bin"
+    "bin",
+    "hex",
+    "ihx"
    ],
    "help": "slot.game.help"
   }
