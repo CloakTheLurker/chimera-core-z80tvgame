@@ -336,6 +336,11 @@ struct Machine
 	int16_t audio[kAudioCap * 2];
 	int audioSamples = 0;
 
+	// the low-pass setting (read at Init only) and its state: plain
+	// guest memory, so a savestate carries the filter mid-note
+	bool lowPass = true;
+	int32_t lpState = 0;
+
 	Machine();
 
 	void EnsureBuilt();
@@ -456,6 +461,17 @@ void Machine::AccountTo(uint64_t cycle)
 			v = 32767;
 		if (v < -32768)
 			v = -32768;
+		// the project's low-pass setting: a one-pole filter (a quarter
+		// of the way to each sample, about 1.5 kHz at 32,768 Hz)
+		// softens the 1-bit speaker's edges, whose harmonics alias
+		// at this rate. Its state is plain guest memory, so a
+		// savestate carries it and the filtered sound continues
+		// identically after a load.
+		if (lowPass)
+		{
+			lpState += (v - lpState) >> 2;
+			v = lpState;
+		}
 		if (audioSamples < kAudioCap)
 		{
 			audio[audioSamples * 2] = (int16_t)v;
@@ -833,6 +849,10 @@ ECL_EXPORT int Init(void)
 	memset(g_machine.rom, 0xff, sizeof g_machine.rom);
 	memcpy(g_machine.rom, bin, (size_t)size);
 	free(bin);
+	// read at Init only (a movie records it like every setting);
+	// ResetMachine does not clear it, and Init re-reads it here
+	g_machine.lowPass = wbx_setting_bool("lowPass", 1) != 0;
+	g_machine.lpState = 0;
 	g_machine.ResetMachine();
 	memset(g_picture, 0, sizeof g_picture);
 	memset(g_held, 0, sizeof g_held);

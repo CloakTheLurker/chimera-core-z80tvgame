@@ -9,6 +9,8 @@
 		"setting.machine.about": "The Z80 TV Game, Mr. Isizu's 1987 homebrew console, or the Z80 TV Game 2, Alex Lowry's two-player-compatible successor. The TV Game 2 runs every Z80 TV Game program and adds player 2's pad on port 1.",
 		"setting.iochip": "I/O chip",
 		"setting.iochip.about": "Which I/O controller the original Z80 TV Game is built with: an Intel 8255 or a Zilog Z80PIO. Programs tell them apart at startup and set the one that is there up, and a few early programs exist in separate builds for each; either setting runs the detecting programs the same.",
+		"setting.lowpass": "Low-pass filter",
+		"setting.lowpass.about": "Softens the 1-bit speaker sound with a one-pole low-pass filter (about 1.5 kHz). It shapes a project's sound, so a movie records it; turn it off for the machine's raw square edges.",
 		"slot.game": "Program (.ROM/.BIN)",
 		"slot.game.help": "A Z80 TV Game cartridge image: a raw binary loaded at $0000 (32 KB at most)."
 	}

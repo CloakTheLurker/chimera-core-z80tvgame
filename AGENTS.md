@@ -117,6 +117,11 @@ purpose once and seen to fail.
   watches; pokes do not count as writes. Watches live in invisible
   memory (64 a kind, any-address at UINT64_MAX, replaceable reads
   and writes).
+- The `lowPass` project setting (bool, default on) switches a
+  one-pole integer low-pass filter (~1.5 kHz) on the speaker
+  sound; its state is plain guest memory (in savestates), it is
+  read at `Init` only, and a movie records it like every setting.
+  Off is the raw 1-bit level.
 
 ## What is the owner's to decide
 

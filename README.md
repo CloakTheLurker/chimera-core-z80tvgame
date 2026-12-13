@@ -3,21 +3,72 @@
 The Z80 TV Game (Mr. Isizu's 1987 homebrew console) and the
 Z80 TV Game 2 as cores for Chimera
 (https://github.com/ToolAssisted-run/chimera), a frontend for
-tool-assisted speedruns.
+tool-assisted speedruns. It produces one file,
+`z80tvgame.chimeraCore`: the machine written for this repository,
+the Z80 vendored from chimera-core-zxpoly, a small program around
+them running inside Chimera's sandbox (miniBox), and the
+declarations Chimera reads (buttons, machines, file types).
 
-Status: scoped and verified (2026-12-13), not yet built. Read
-docs/SCOPE.md: the machine, the two I/O chips (8255 and Z80PIO)
-and the TV Game 2's discrete ports, the vendored zxpoly Z80,
-the frame and sound rules, and the test plan. The hardware
-verifications are done - raster/EPROM mapping, full I/O survey
-of all released game sources, VRAM-read probe, memory map -
-and recorded in the scope.
+- **Z80 TV Game** (machine `Z80TVG`): Z80 at 4 MHz, 32 KB cartridge
+  ROM, 16 KB system RAM, 8 KB of 1-bit video RAM, a two-button
+  pad and a 1-bit speaker. The I/O chip is selectable
+  (`ioChip` setting): Intel 8255 (default) or Zilog Z80PIO -
+  programs probe for theirs at startup, and Isizu's own games
+  exist in a build for each.
+- **Z80 TV Game 2** (machine `Z80TVG2`): the compatible successor
+  with discrete 74LS I/O and a second pad on port 1.
+- The picture is 176x226 taken from video RAM at the frame's end
+  (the video circuit free-runs against the CPU, so nothing
+  software can observe depends on the beam), aspect 140:113.
+  ROMs are raw `.rom`/`.bin` images of at most 32 KB, loaded at
+  $0000; there is no firmware.
+- Sound is the speaker level sampled by cycle time at 32,768 Hz,
+  with a one-pole low-pass filter (about 1.5 kHz) as the
+  `lowPass` project setting, on by default; turn it off for the
+  machine's raw square edges.
 
-Layout planned, on the chimera-core-minima68 template:
+Read docs/SCOPE.md for the machine and the verified hardware
+facts (raster mapping from the sync EPROM and schematic, the
+full I/O survey of all released game sources, the VRAM-read
+probe), docs/BUILDING.md for building, and AGENTS.md for the
+rules and the decisions already taken.
 
-- `cpu/` - the vendored Z80 from chimera-core-zxpoly (pinned
-  there at QuickerSpeccyP 29df5a9), with its suites.
+## Layout
+
+- `cpu/` - the vendored Z80 from chimera-core-zxpoly (the
+  QuickerSpeccyP fork of UnrealSpeccyP's Z80), with its test
+  suites and recorded results. `cpu/README.md` says what is
+  where; `cpu/LOCAL_CHANGES.md` records zxpoly's changes.
 - `waterbox/cinterface.cpp` - the machine: memory map, both I/O
-  chips, TV Game 2 ports, speaker sampling, picture.
-- `waterbox/waterbox.config` - machines Z80TVG and Z80TVG2.
-- `tests/` - its own test program; no game is committed.
+  chip models, the TV Game 2's ports, speaker sampling and the
+  low-pass filter, the picture, frame loop, and the trace,
+  registers and watch exports.
+- `waterbox/waterbox.config` - machines Z80TVG and Z80TVG2, the
+  `ioChip` and `lowPass` settings.
+- `tests/` - its own test program (`make-testprog.py`, Z80 code
+  assembled in the script); no game is committed.
+  `tests/games-local/` may hold ROMs of yours (ignored by git)
+  for the gate's game legs.
+
+## Build and test
+
+```sh
+meson setup build/meson-native -Dminibox_dir=<miniBox> && ninja -C build/meson-native
+waterbox/setup-guest.sh -m <miniBox> && ninja -C build/meson-guest
+waterbox/build-package.sh -r <chimera checkout>
+CHIMERA_ROOT=<chimera checkout> bash waterbox/run-gate.sh
+TMPDIR=/tmp bash tests/run-frontend.sh --chimera-root <chimera checkout>
+```
+
+This core is built on Linux (in WSL on this machine); see
+docs/BUILDING.md. Run the gate before every commit that touches
+what it covers, and say in the commit what it printed.
+
+## Status
+
+Built and gated. The gate ends 40 passed, 0 failed, 1 skipped
+(the key-name check needs a `key_codes.inc` CSX does not carry);
+the frontend test ends 7 passed under CSX, including the Trace
+Logger leg. Five local games run through both runners, Isizu's
+PIO build among them. Publishing and the roster row in Chimera
+are the owner's to decide.
