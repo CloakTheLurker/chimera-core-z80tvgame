@@ -1,0 +1,16 @@
+Suite: interrupt
+Total cases: 10, passed: 10, failed: 0, skipped: 0
+
+Passing tests (10):
+PASS Mode 0
+PASS Mode 1
+PASS Mode 2
+PASS Interrupts do not trigger if disabled
+PASS Interrupts do not trigger during EI
+PASS HALT stays on the next opcode
+PASS Interrupt resets Halted
+PASS Interrupt fully executes overlapped instruction {Mode 0}
+PASS Interrupt fully executes overlapped instruction {Mode 1}
+PASS Interrupt fully executes overlapped instruction {Mode 2}
+
+Failed tests (0):

@@ -1,0 +1,30 @@
+{
+ "_comment": [
+  "The arrows move, Fire is on X (Z and Space work too) and Start on Enter.",
+  "The buttons are also on the first game controller: the directional pad and the left stick are the arrows, Fire is A, Start is Start, as the NES core has them. Player 2's pad is on the second controller, as far as its bindings go."
+ ],
+ "AllTrollers": {
+  "Z80 TV Game Controls": {
+   "Up": "Up, J1 POV0U, X1 DpadUp, X1 LStickUp",
+   "Down": "Down, J1 POV0D, X1 DpadDown, X1 LStickDown",
+   "Left": "Left, J1 POV0L, X1 DpadLeft, X1 LStickLeft",
+   "Right": "Right, J1 POV0R, X1 DpadRight, X1 LStickRight",
+   "Fire": "X, Z, Space, J1 B2, X1 A",
+   "Start": "Enter, C, J1 B10, X1 Start"
+  },
+  "Z80 TV Game 2 Controls": {
+   "Up": "Up, J1 POV0U, X1 DpadUp, X1 LStickUp",
+   "Down": "Down, J1 POV0D, X1 DpadDown, X1 LStickDown",
+   "Left": "Left, J1 POV0L, X1 DpadLeft, X1 LStickLeft",
+   "Right": "Right, J1 POV0R, X1 DpadRight, X1 LStickRight",
+   "Fire": "X, Z, Space, J1 B2, X1 A",
+   "Start": "Enter, C, J1 B10, X1 Start",
+   "P2 Up": "J2 POV0U, X2 DpadUp, X2 LStickUp",
+   "P2 Down": "J2 POV0D, X2 DpadDown, X2 LStickDown",
+   "P2 Left": "J2 POV0L, X2 DpadLeft, X2 LStickLeft",
+   "P2 Right": "J2 POV0R, X2 DpadRight, X2 LStickRight",
+   "P2 Fire": "J2 B2, X2 A",
+   "P2 Start": "J2 B10, X2 Start"
+  }
+ }
+}

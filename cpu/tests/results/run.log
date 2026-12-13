@@ -1,0 +1,59 @@
+[zexdoc] passed 67, failed 0, skipped 0
+[zexall] passed 67, failed 0, skipped 0
+[raxoft-V1_0-ccf] passed 152, failed 0, skipped 0
+[raxoft-V1_0-doc] passed 152, failed 0, skipped 0
+[raxoft-V1_0-docflags] passed 152, failed 0, skipped 0
+[raxoft-V1_0-flags] passed 152, failed 0, skipped 0
+[raxoft-V1_0-memptr] passed 152, failed 0, skipped 0
+[raxoft-V1_0-full] passed 152, failed 0, skipped 0
+  FAIL INIR->NOP': Test failed.
+  FAIL INDR->NOP': Test failed.
+[raxoft-V1_2A-ccf] passed 154, failed 2, skipped 4
+[raxoft-V1_2A-doc] passed 156, failed 0, skipped 4
+[raxoft-V1_2A-docflags] passed 156, failed 0, skipped 4
+  FAIL INIR->NOP': Test failed.
+  FAIL INDR->NOP': Test failed.
+[raxoft-V1_2A-flags] passed 154, failed 2, skipped 4
+[raxoft-V1_2A-memptr] passed 156, failed 0, skipped 4
+  FAIL INIR->NOP': Test failed.
+  FAIL INDR->NOP': Test failed.
+[raxoft-V1_2A-full] passed 154, failed 2, skipped 4
+[woodmass-flags] passed 47, failed 0, skipped 0
+[woodmass-memptr] passed 58, failed 0, skipped 0
+[daa] passed 2048, failed 0, skipped 0
+  FAIL 76: Register PC should be 0x0000 but was 0x0001
+  FAIL edb2_1: Register F should be 0x0C but was 0x04
+  FAIL edb3_1: Register WZ should be 0x02E1 but was 0x0001
+  FAIL edb9_2: Register F should be 0xA7 but was 0xAF
+  FAIL edba_1: Register WZ should be 0x069E but was 0x0001
+  FAIL edbb_1: Register WZ should be 0x033A but was 0x0001
+[fuse] passed 1350, failed 6, skipped 0
+[interrupt] ERROR: not ported: needs T-state granular bus-cycle stepping, which the core does not provide
+  FAIL ED B2: step 0: Register F should be 0x29 but was 0x39 [in: AF=2774 BC=6D9D DE=AA9D HL=13B2 PC=7BD7 SP=5BDC R=2E]
+  FAIL ED B3: step 1: Register F should be 0x87 but was 0x97 [in: AF=B6BE BC=BAFA DE=8F62 HL=B4A3 PC=10EE SP=06FC R=5A]
+  FAIL ED BA: step 0: Register F should be 0x04 but was 0x00 [in: AF=B1B6 BC=6206 DE=A8EA HL=C4B7 PC=4776 SP=A399 R=3F]
+  FAIL ED BB: step 0: Register F should be 0x9F but was 0x9B [in: AF=3444 BC=E1A0 DE=9782 HL=125C PC=DD5F SP=CB30 R=37]
+[singlestep] passed 1606, failed 4, skipped 0
+[singlestep-bus] passed 1610, failed 0, skipped 0
+  FAIL Test 22 {Uncontended} LD A,(ii+n); LD r,(ii+n): Expected R to be 113 but was 99.
+  FAIL Test 32 {Uncontended} INI; INIR; IND; INDR: Expected R to be 93 but was 15.
+  FAIL Test 33 {Uncontended} OUTI; OTIR; OUTD; OTDR: Expected R to be 91 but was 15.
+  FAIL Test 34 {Uncontended} RST 18: Expected R to be 46 but was 100.
+  FAIL Test 35 {Uncontended} IN A,(n); OUT (n),A; IN r,(C); OUT (C),r: Expected R to be 40 but was 46.
+  FAIL Test 1 {Contended} JR; INC BC; LD BC,(nn);LD (nn),BC: Expected R to be 74 but was 10.
+  FAIL Test 2 {Contended} INC dd; DEC dd: Expected R to be 67 but was 69.
+  FAIL Test 3 {Contended} NOP; LD r,r; INC r; DEC r: Expected R to be 50 but was 9.
+  FAIL Test 4 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,r & A,(HL): Expected R to be 88 but was 62.
+  FAIL Test 5 {Contended} EXX; EX AF,AF'; EX DE,HL: Expected R to be 64 but was 65.
+  FAIL Test 6 {Contended} ; DAA; CPL; CCF; SCF: Expected R to be 48 but was 38.
+  FAIL Test 7 {Contended} PUSH dd; POP dd;EX (SP),HL: Expected R to be 64 but was 63.
+  FAIL Test 8 {Contended} RLA; RAA; RLCA; RRCA; RLD; RRD: Expected R to be 120 but was 101.
+  FAIL Test 9 {Contended} LD HL,nn; LD HL,(nn); LD (nn),HL; LD (HL),n: Expected R to be 63 but was 95.
+  FAIL Test 10 {Contended} PUSH; POP; CALL; JP cc; [ALL FLAGS RESET]: Expected R to be 124 but was 12.
+  FAIL Test 11 {Contended} PUSH; POP; CALL; JP cc; [ALL FLAGS SET]: Expected R to be 74 but was 42.
+  FAIL Test 12 {Contended} RLC/RRC/RL/RR/SLA/SRA/SRL r & (HL): Expected R to be 121 but was 117.
+  FAIL Test 13 {Contended} BIT b,r: Expected R to be 95 but was 75.
+  FAIL Test 14 {Contended} SET b,r; RES b,r: Expected R to be 13 but was 29.
+  FAIL Test 15 {Contended} IM 0 1 2; LD A,I; LD I,A; LD R,A; LD A,R: Expected R to be 29 but was 53.
+[zx-timing] passed 30, failed 42, skipped 0
+TOTAL passed 8725, failed 59, skipped 24

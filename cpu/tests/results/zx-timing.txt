@@ -1,0 +1,78 @@
+Suite: zx-timing
+Total cases: 72, passed: 36, failed: 36, skipped: 0
+
+Passing tests (36):
+PASS Test 1 {Uncontended} JR; INC BC; LD BC,(nn);LD (nn),BC
+PASS Test 2 {Uncontended} INC dd; DEC dd
+PASS Test 3 {Uncontended} NOP; LD r,r; INC r; DEC r
+PASS Test 4 {Uncontended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,r & A,(HL)
+PASS Test 5 {Uncontended} EXX; EX AF,AF'; EX DE,HL
+PASS Test 6 {Uncontended} ; DAA; CPL; CCF; SCF
+PASS Test 7 {Uncontended} PUSH dd; POP dd;EX (SP),HL
+PASS Test 8 {Uncontended} RLA; RAA; RLCA; RRCA; RLD; RRD
+PASS Test 9 {Uncontended} LD HL,nn; LD HL,(nn); LD (nn),HL; LD (HL),n
+PASS Test 10 {Uncontended} PUSH; POP; CALL; JP cc; [ALL FLAGS RESET]
+PASS Test 11 {Uncontended} PUSH; POP; CALL; JP cc; [ALL FLAGS SET]
+PASS Test 12 {Uncontended} RLC/RRC/RL/RR/SLA/SRA/SRL r & (HL)
+PASS Test 13 {Uncontended} BIT b,r
+PASS Test 14 {Uncontended} SET b,r; RES b,r
+PASS Test 15 {Uncontended} IM 0 1 2; LD A,I; LD I,A; LD R,A; LD A,R
+PASS Test 16 {Uncontended} LD SP,HL; ADD HL,dd; ADC HL,dd; SBC HL,dd
+PASS Test 17 {Uncontended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,0-3
+PASS Test 18 {Uncontended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,4-7
+PASS Test 19 {Uncontended} LD r,n; LD rr,nn;LD A,(nn);LD (nn),A;LD dd,(nn);LD (nn),dd
+PASS Test 20 {Uncontended} LD r,(ss); LD (ss),r
+PASS Test 21 {Uncontended} PUSH ii;POP ii; LD (ii+n),r; LD (ii+n),n
+PASS Test 23 {Uncontended} LD A,(IX+n); LD r,(IX+n); BIT (IX+n);RES (iX+n);SET (IX+n)
+PASS Test 24 {Uncontended} LD A,(IY+n); LD r,(IY+n);BIT (IY+n);RES (IY+n);SET (IY+n)
+PASS Test 25 {Uncontended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,(IX+n)
+PASS Test 26 {Uncontended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,(IX+n)
+PASS Test 27 {Uncontended} BIT (HL);RES (HL);SET (HL);INC (HL);DEC (HL)
+PASS Test 28 {Uncontended} RET; RET cc; RETI; RETN
+PASS Test 29 {Uncontended} CALL CC,n; JR cc,n; DJNZ
+PASS Test 30 {Uncontended} LDI; LDIR; LDD; LDDR
+PASS Test 31 {Uncontended} CPI; CPIR; CPD; CPDR
+PASS Test 34 {Uncontended} RST 18
+PASS Test 2 {Contended} INC dd; DEC dd
+PASS Test 5 {Contended} EXX; EX AF,AF'; EX DE,HL
+PASS Test 16 {Contended} LD SP,HL; ADD HL,dd; ADC HL,dd; SBC HL,dd
+PASS Test 20 {Contended} LD r,(ss); LD (ss),r
+PASS Test 31 {Contended} CPI; CPIR; CPD; CPDR
+
+Failed tests (36):
+FAIL Test 22 {Uncontended} LD A,(ii+n); LD r,(ii+n): Expected R to be 113 but was 108.
+FAIL Test 32 {Uncontended} INI; INIR; IND; INDR: Expected R to be 93 but was 15.
+FAIL Test 33 {Uncontended} OUTI; OTIR; OUTD; OTDR: Expected R to be 91 but was 15.
+FAIL Test 35 {Uncontended} IN A,(n); OUT (n),A; IN r,(C); OUT (C),r: Expected R to be 40 but was 53.
+FAIL Test 1 {Contended} JR; INC BC; LD BC,(nn);LD (nn),BC: Expected R to be 74 but was 72.
+FAIL Test 3 {Contended} NOP; LD r,r; INC r; DEC r: Expected R to be 50 but was 113.
+FAIL Test 4 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,r & A,(HL): Expected R to be 88 but was 87.
+FAIL Test 6 {Contended} ; DAA; CPL; CCF; SCF: Expected R to be 48 but was 115.
+FAIL Test 7 {Contended} PUSH dd; POP dd;EX (SP),HL: Expected R to be 64 but was 68.
+FAIL Test 8 {Contended} RLA; RAA; RLCA; RRCA; RLD; RRD: Expected R to be 120 but was 4.
+FAIL Test 9 {Contended} LD HL,nn; LD HL,(nn); LD (nn),HL; LD (HL),n: Expected R to be 63 but was 60.
+FAIL Test 10 {Contended} PUSH; POP; CALL; JP cc; [ALL FLAGS RESET]: Expected R to be 124 but was 125.
+FAIL Test 11 {Contended} PUSH; POP; CALL; JP cc; [ALL FLAGS SET]: Expected R to be 74 but was 106.
+FAIL Test 12 {Contended} RLC/RRC/RL/RR/SLA/SRA/SRL r & (HL): Expected R to be 121 but was 49.
+FAIL Test 13 {Contended} BIT b,r: Expected R to be 95 but was 85.
+FAIL Test 14 {Contended} SET b,r; RES b,r: Expected R to be 13 but was 121.
+FAIL Test 15 {Contended} IM 0 1 2; LD A,I; LD I,A; LD R,A; LD A,R: Expected R to be 29 but was 91.
+FAIL Test 17 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,0-3: Expected R to be 12 but was 22.
+FAIL Test 18 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,4-7: Expected R to be 12 but was 22.
+FAIL Test 19 {Contended} LD r,n; LD rr,nn;LD A,(nn);LD (nn),A;LD dd,(nn);LD (nn),dd: Expected R to be 119 but was 108.
+FAIL Test 21 {Contended} PUSH ii;POP ii; LD (ii+n),r; LD (ii+n),n: Expected R to be 103 but was 63.
+FAIL Test 22 {Contended} LD A,(ii+n); LD r,(ii+n): Expected R to be 53 but was 93.
+FAIL Test 23 {Contended} LD A,(IX+n); LD r,(IX+n); BIT (IX+n);RES (iX+n);SET (IX+n): Expected R to be 29 but was 79.
+FAIL Test 24 {Contended} LD A,(IY+n); LD r,(IY+n);BIT (IY+n);RES (IY+n);SET (IY+n): Expected R to be 29 but was 79.
+FAIL Test 25 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,(IX+n): Expected R to be 89 but was 59.
+FAIL Test 26 {Contended} (ADD/ADC/SUB/SBC/AND/XOR/OR/CP) A,(IX+n): Expected R to be 85 but was 115.
+FAIL Test 27 {Contended} BIT (HL);RES (HL);SET (HL);INC (HL);DEC (HL): Expected R to be 66 but was 33.
+FAIL Test 28 {Contended} RET; RET cc; RETI; RETN: Expected R to be 20 but was 22.
+FAIL Test 29 {Contended} CALL CC,n; JR cc,n; DJNZ: Expected R to be 33 but was 8.
+FAIL Test 30 {Contended} LDI; LDIR; LDD; LDDR: Expected R to be 117 but was 99.
+FAIL Test 32 {Contended} INI; INIR; IND; INDR: Expected R to be 105 but was 83.
+FAIL Test 33 {Contended} OUTI; OTIR; OUTD; OTDR: Expected R to be 111 but was 83.
+FAIL Test 34 {Contended} RST 18: Expected R to be 124 but was 125.
+FAIL Test 35 {Contended} IN A,(n); OUT (n),A; IN r,(C); OUT (C),r [CLS]: Expected R to be 54 but was 48.
+FAIL Test 36 {Contended} IN A,(n); OUT (n),A; IN r,(C); OUT (C),r [13]: Expected R to be 49 but was 48.
+FAIL Test 37 {Contended} IN A,(n); OUT (n),A; IN r,(C); OUT (C),r [21]: Expected R to be 124 but was 48.

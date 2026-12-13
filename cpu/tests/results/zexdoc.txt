@@ -1,0 +1,73 @@
+Suite: zexdoc
+Total cases: 67, passed: 67, failed: 0, skipped: 0
+
+Passing tests (67):
+PASS <adc,sbc> hl,<bc,de,hl,sp>
+PASS add hl,<bc,de,hl,sp>
+PASS add ix,<bc,de,ix,sp>
+PASS add iy,<bc,de,iy,sp>
+PASS aluop a,nn
+PASS aluop a,<b,c,d,e,h,l,(hl),a>
+PASS aluop a,<ixh,ixl,iyh,iyl>
+PASS aluop a,(<ix,iy>+1)
+PASS bit n,(<ix,iy>+1)
+PASS bit n,<b,c,d,e,h,l,(hl),a>
+PASS cpd<r>
+PASS cpi<r>
+PASS <daa,cpl,scf,ccf>
+PASS <inc,dec> a
+PASS <inc,dec> b
+PASS <inc,dec> bc
+PASS <inc,dec> c
+PASS <inc,dec> d
+PASS <inc,dec> de
+PASS <inc,dec> e
+PASS <inc,dec> h
+PASS <inc,dec> hl
+PASS <inc,dec> ix
+PASS <inc,dec> iy
+PASS <inc,dec> l
+PASS <inc,dec> (hl)
+PASS <inc,dec> sp
+PASS <inc,dec> (<ix,iy>+1)
+PASS <inc,dec> ixh
+PASS <inc,dec> ixl
+PASS <inc,dec> iyh
+PASS <inc,dec> iyl
+PASS ld <bc,de>,(nnnn)
+PASS ld hl,(nnnn)
+PASS ld sp,(nnnn)
+PASS ld <ix,iy>,(nnnn)
+PASS ld (nnnn),<bc,de>
+PASS ld (nnnn),hl
+PASS ld (nnnn),sp
+PASS ld (nnnn),<ix,iy>
+PASS ld <bc,de,hl,sp>,nnnn
+PASS ld <ix,iy>,nnnn
+PASS ld a,<(bc),(de)>
+PASS ld <b,c,d,e,h,l,(hl),a>,nn
+PASS ld (<ix,iy>+1),nn
+PASS ld <b,c,d,e>,(<ix,iy>+1)
+PASS ld <h,l>,(<ix,iy>+1)
+PASS ld a,(<ix,iy>+1)
+PASS ld <ixh,ixl,iyh,iyl>,nn
+PASS ld <bcdehla>,<bcdehla>
+PASS ld <bcdexya>,<bcdexya>
+PASS ld a,(nnnn) / ld (nnnn),a
+PASS ldd<r> (1)
+PASS ldd<r> (2)
+PASS ldi<r> (1)
+PASS ldi<r> (2)
+PASS neg
+PASS <rrd,rld>
+PASS <rlca,rrca,rla,rra>
+PASS shf/rot (<ix,iy>+1)
+PASS shf/rot <b,c,d,e,h,l,(hl),a>
+PASS <set,res> n,<bcdehl(hl)a>
+PASS <set,res> n,(<ix,iy>+1)
+PASS ld (<ix,iy>+1),<b,c,d,e>
+PASS ld (<ix,iy>+1),<h,l>
+PASS ld (<ix,iy>+1),a
+PASS ld (<bc,de>),a
+
+Failed tests (0):

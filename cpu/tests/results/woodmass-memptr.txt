@@ -1,0 +1,64 @@
+Suite: woodmass-memptr
+Total cases: 58, passed: 58, failed: 0, skipped: 0
+
+Passing tests (58):
+PASS LD A,(addr)
+PASS LD (addr),A
+PASS LD A,(BC)
+PASS LD A,(DE)
+PASS LD A,(HL)
+PASS LD (BC),A
+PASS LD (DE),A
+PASS LD (HL),A
+PASS LD HL,(addr)
+PASS LD HL,(addr) [ED]
+PASS LD DE,(addr)
+PASS LD BC,(addr)
+PASS LD IX,(addr)
+PASS LD IY,(addr)
+PASS LD SP,(addr)
+PASS LD (addr),HL
+PASS LD (addr),HL [ED]
+PASS LD (addr),DE
+PASS LD (addr),BC
+PASS LD (addr),IX
+PASS LD (addr),IY
+PASS LD (addr),SP
+PASS EX (SP),HL
+PASS EX (SP),IX
+PASS EX (SP),IY
+PASS ADD HL,BC
+PASS ADD IX,BC
+PASS ADD IY,BC
+PASS ADC HL,BC
+PASS SBC HL,BC
+PASS DJNZ (taken)
+PASS DJNZ (not taken)
+PASS RLD
+PASS RRD
+PASS IN A,(port)
+PASS IN A,(C)
+PASS OUT (port),A
+PASS OUT (C),A
+PASS LDI
+PASS LDD
+PASS LDIR (BC=1)
+PASS LDIR (BC>1)
+PASS LDDR (BC=1)
+PASS LDDR (BC>1)
+PASS CPI
+PASS CPD
+PASS CPIR (BC=1)
+PASS CPIR (BC>1)
+PASS CPDR (BC=1)
+PASS CPDR (BC>1)
+PASS INI
+PASS IND
+PASS INIR
+PASS INDR
+PASS OUTI
+PASS OUTD
+PASS OTIR
+PASS OTDR
+
+Failed tests (0):

@@ -1,0 +1,15 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "a saved-data file is identified by its extension, .sav.",
+		"error.no_file": "No program file (.ROM/.BIN) is in the project.",
+		"error.not_read": "The program '%1' could not be read.",
+		"error.too_long": "'%1' is %2 bytes, longer than a Z80 TV Game cartridge can be (%3 bytes).",
+		"error.too_short": "'%1' is empty (%2 bytes); a Z80 TV Game program file (.ROM/.BIN) holds the program that runs at $0000.",
+		"setting.machine": "Machine",
+		"setting.machine.about": "The Z80 TV Game, Mr. Isizu's 1987 homebrew console, or the Z80 TV Game 2, Alex Lowry's two-player-compatible successor. The TV Game 2 runs every Z80 TV Game program and adds player 2's pad on port 1.",
+		"setting.iochip": "I/O chip",
+		"setting.iochip.about": "Which I/O controller the original Z80 TV Game is built with: an Intel 8255 or a Zilog Z80PIO. Programs tell them apart at startup and set the one that is there up, and a few early programs exist in separate builds for each; either setting runs the detecting programs the same.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "A Z80 TV Game cartridge image: a raw binary loaded at $0000 (32 KB at most)."
+	}
+}

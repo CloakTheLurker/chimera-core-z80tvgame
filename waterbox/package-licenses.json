@@ -1,0 +1,24 @@
+{
+ "package": "z80tvg",
+ "effectiveTerms": "GPL-3.0-or-later",
+ "commercialUse": "allowed",
+ "note": "The core is this repository's own machine code around the Z80 vendored in cpu/, which is the QuickerSpeccyP fork of UnrealSpeccyP's Z80 (GPL-3.0-or-later, licenses/GPL-3.txt in this package) as carried by chimera-core-zxpoly. The machine itself is Mr. Isizu's 1987 homebrew design, reimplemented from its published schematics; no emulator code is included. The package contains no program of anyone's: a ROM is the user's to supply.",
+ "components": [
+  {
+   "name": "chimera-core-z80tvg (integration)",
+   "license": "GPL-3.0-or-later",
+   "url": "https://github.com/CloakTheLurker/chimera-core-z80tvg",
+   "commit": "{selfCommit}",
+   "file": "LICENSE.txt",
+   "sourceUrl": "https://github.com/CloakTheLurker/chimera-core-z80tvg/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "Z80 (UnrealSpeccyP, QuickerSpeccyP fork, via chimera-core-zxpoly)",
+   "license": "GPL-3.0-or-later",
+   "url": "https://github.com/CloakTheLurker/chimera-core-zxpoly",
+   "commit": "{selfCommit}",
+   "file": "licenses/GPL-3.txt",
+   "sourceUrl": "https://github.com/CloakTheLurker/chimera-core-zxpoly/archive/{commit}.tar.gz"
+  }
+ ]
+}
