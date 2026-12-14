@@ -66,6 +66,19 @@ This core is built on Linux (in WSL on this machine); see
 docs/BUILDING.md. Run the gate before every commit that touches
 what it covers, and say in the commit what it printed.
 
+## AI assistance
+
+This core was written with AI assistance: an AI coding agent
+(Muse Ember 1.1) did the implementation, tests and documents
+under the repository owner's direction. The owner set the scope
+and made every decision that mattered - the two machines, both
+I/O chips, the picture window, the licence and the publishing -
+and the hardware claims here are the ones checked against the
+schematic, the sync EPROM and the released game sources, not
+taken on trust (docs/SCOPE.md records each verification and
+what is still unproven). Treat the code as any other: read it,
+run the gate, and judge it on what it does.
+
 ## Status
 
 Built and gated. The gate ends 44 passed, 0 failed, 1 skipped
