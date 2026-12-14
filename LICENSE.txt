@@ -1,36 +1,39 @@
-ZX-Poly as a core for Chimera.
-Copyright (C) 2026 the chimera-core-zxpoly authors.
+Z80 TV Game as a core for Chimera.
+Copyright (C) 2026 the chimera-core-z80tvgame authors.
 
 This repository, and the package it builds, is free software under the GNU
 General Public License, version 3 or later. The full text is in COPYING.
 
 ## What this licence covers
 
-- The machine under `core/`, the tools under `tools/`, the build files and the
-  documents in this repository: GPL-3.0-or-later.
+- The machine in `waterbox/` (`cinterface.cpp`, `device_layer.cpp`), the
+  tests, the build files and the documents in this repository:
+  GPL-3.0-or-later.
 - The Z80 under `cpu/`: GPL-3.0-or-later, the terms it was vendored under.
+  Its own notice is `cpu/LICENSE`; the suites in `cpu/tests/` came with
+  `cpu/tests/` and are under the licences recorded there.
 
 ## What it is built from
 
-- **ZX-Poly 2.4.1**, the emulator this is a port of, at
-  <https://github.com/raydac/zxpoly>. GPL-3.0-or-later. Its machine code
-  (`Motherboard.java`, `ZxPolyModule.java`, `VideoController.java`) is the
-  specification the port is written against; its CPU (`zxpoly-z80`) is the
-  reference the ported Z80 is compared with. Neither is built here.
+- **The Z80 TV Game** is Mr. Isizu's 1987 homebrew console, and the
+  **Z80 TV Game 2** is Alex Lowry's compatible two-player successor. The
+  machine here was written for this repository from their published
+  schematics, the sync EPROM dump and the released programs; no emulator
+  code from eZ80TVGAME (Takeda Toshiya's Common Source Code Project),
+  MAME's `tvgame` driver or vdmgr is included.
 - **The Z80 in `cpu/`**, from the QuickerSpeccyP fork of UnrealSpeccyP
-  (<https://github.com/djdron/UnrealSpeccyP>, GPL-3.0-or-later), commit
-  `29df5a9`. It is compiled into the core.
-- **MrKWatkins' EmulatorTestSuites 0.9.4**, GPL-3.0, the test data under
-  `cpu/tests/data/` and the suite code ported into `cpu/tests/suites/`.
-- **Brotli**, MIT, vendored inside `cpu/tests/3rdparty/brotli/` and linked into
-  the test runner only (not into the core).
-- **the miniBox guest kit** (musl libc and emulibc), MIT, the toolchain the
+  (<https://github.com/djdron/UnrealSpeccyP>, GPL-3.0-or-later) as carried
+  by chimera-core-zxpoly at commit
+  `031a85d48cc17bde12d8655f336f1cfac7247975`. It is compiled into the core.
+- **MrKWatkins' EmulatorTestSuites 0.9.4** (GPL-3.0), the test data under
+  `cpu/tests/data/` and the suite code ported into `cpu/tests/suites/`;
+  individual test files carry their own licence notices beside them.
+- **Brotli** (MIT), vendored inside `cpu/tests/3rdparty/brotli/` and linked
+  into the test runner only, not into the core.
+- **the miniBox guest kit** (musl libc and emulibc, MIT), the toolchain the
   guest build links against.
 - **GNU libstdc++**, GPL-3.0-or-later with the GCC Runtime Library Exception
   3.1, when the core is built as C++.
 
-No game, no ZX Spectrum ROM image, no disk and no platform snapshot of a game
-is part of this repository. The platform's own test ROM
-(`core/rom/zxpolytest.prom`, GPL-3.0) comes from the reference's jar and is
-committed with the array generated from it. The ROM a game calls is the
-project's to supply.
+No game and no ROM image of a game is part of this repository: the ROM a
+program runs from is the project's to supply.

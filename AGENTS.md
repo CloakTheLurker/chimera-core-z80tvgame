@@ -32,7 +32,9 @@ core works.
   harness use; the test runner links its own shim).
 - `waterbox/waterbox.config`, `file_slots.json`,
   `default_keybinds.json`, `package-licenses.json` - what the package
-  declares. `licenses/` holds the licence text.
+  declares. `LICENSE.txt` is this repository's licence notice,
+  `COPYING` holds the full GPL-3 text, and `cpu/LICENSE` is the
+  vendored Z80's own notice.
 - `waterbox/run-native.c`, `waterbox/run-wbx.c` - the native runner
   and the sandbox runner. They take the same options and print the
   same lines (`waterbox/gate-harness.h` is the part they share).

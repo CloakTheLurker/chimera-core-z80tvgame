@@ -1,8 +1,8 @@
 {
- "package": "z80tvg",
+ "package": "z80tvgame",
  "effectiveTerms": "GPL-3.0-or-later",
  "commercialUse": "allowed",
- "note": "The core is this repository's own machine code around the Z80 vendored in cpu/, which is the QuickerSpeccyP fork of UnrealSpeccyP's Z80 (GPL-3.0-or-later, licenses/GPL-3.txt in this package) as carried by chimera-core-zxpoly. The machine itself is Mr. Isizu's 1987 homebrew design, reimplemented from its published schematics; no emulator code is included. The package contains no program of anyone's: a ROM is the user's to supply.",
+ "note": "The core is this repository's own machine code (GPL-3.0-or-later) around the Z80 vendored in cpu/, which is the QuickerSpeccyP fork of UnrealSpeccyP's Z80 (GPL-3.0-or-later) as carried by chimera-core-zxpoly. The machine itself is Mr. Isizu's 1987 homebrew design and Alex Lowry's Z80 TV Game 2, reimplemented from their published schematics; no emulator code is included. The package contains no program of anyone's: a ROM is the user's to supply.",
  "components": [
   {
    "name": "chimera-core-z80tvgame (integration)",
@@ -13,12 +13,19 @@
    "sourceUrl": "https://github.com/CloakTheLurker/chimera-core-z80tvgame/archive/{commit}.tar.gz"
   },
   {
-   "name": "Z80 (UnrealSpeccyP, QuickerSpeccyP fork, via chimera-core-zxpoly)",
+   "name": "Z80 (QuickerSpeccyP fork of UnrealSpeccyP, via chimera-core-zxpoly)",
    "license": "GPL-3.0-or-later",
    "url": "https://github.com/CloakTheLurker/chimera-core-zxpoly",
    "commit": "031a85d48cc17bde12d8655f336f1cfac7247975",
-   "file": "licenses/GPL-3.txt",
+   "file": "COPYING",
    "sourceUrl": "https://github.com/CloakTheLurker/chimera-core-zxpoly/archive/{commit}.tar.gz"
+  },
+  {
+   "name": "UnrealSpeccyP (the Z80's own notice)",
+   "license": "GPL-3.0-or-later",
+   "url": "https://github.com/djdron/UnrealSpeccyP",
+   "commit": "29df5a9",
+   "file": "cpu/LICENSE"
   }
  ]
 }
