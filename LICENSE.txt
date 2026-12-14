@@ -1,5 +1,15 @@
 Z80 TV Game as a core for Chimera.
-Copyright (C) 2026 the chimera-core-z80tvgame authors.
+
+Z80 TV Game is an AI-generated software component developed as part of Chimera.
+
+Its implementation was produced using LLM coding agents. No individual copyright ownership is claimed over the AI-generated source code.
+
+Project attribution: Chimera
+Development: Sergio Martin
+Implementation: AI-assisted / LLM-generated
+Maintenance: Chimera contributors
+
+Original upstream code, third-party contributions, and their respective copyright notices and licensing terms remain acknowledged and applicable.
 
 This repository, and the package it builds, is free software under the GNU
 General Public License, version 3 or later. The full text is in COPYING.
