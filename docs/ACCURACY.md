@@ -13,9 +13,10 @@ union of the toolchains' windows over the raster the sync EPROM defines;
 1-bit sound sampled from the cycle timeline. What is missing is either
 invisible to software (beam tearing, the RC pixel clock's exact rate, power-on
 RAM garbage, the analog audio path) or outside the chosen scope (bank-switched
-cartridges, the cartridge audio input). What was not done is comparison
-against real hardware or another emulator's golden output, and full
-playthroughs.
+cartridges, the cartridge audio input). A picture cross-check against
+eZ80TVGAME's binary was completed (four programs, pixel-exact once CSP's own
+2-pixel draw offset is accounted for); what was not done is comparison
+against real hardware and full playthroughs.
 
 ## How the facts were established
 
@@ -35,6 +36,9 @@ playthroughs.
   Code Project and lsluk's vdmgr) were read as references for behaviour and
   options. No code from them, from MAME's tvgame driver or from any other
   emulator is included.
+- A picture cross-check against the released eZ80TVGAME binary
+  (z80tvgame_i8255.exe, December 2026 build): the same 8255 ROM loaded into
+  both, screenshots compared pixel by pixel (details under What was tested).
 
 ## CPU (Z80)
 
@@ -298,16 +302,40 @@ Tested by this repository:
   Scramble Attacker's PIO build on the Z80PIO setting, and Scramble
   Attacker as Intel HEX - each 2,000 frames, native and sandbox identical;
   the HEX run is byte-identical to the .bin run when compared directly.
+- Cross-check against eZ80TVGAME: the released z80tvgame_i8255.exe (6 Dec
+  2026 build from Takeda's binary archive) was made to load a cartridge by
+  seeding [RecentFiles] RecentCartPath1_1 in its ini (the exe ignores a
+  command-line path) and posting WM_COMMAND ID_RECENT_CART1 (43023) to its
+  window. Its client area is 176x232 (176x210 picture plus a 22-line
+  status strip). Four programs were run in both emulators and their 176x210
+  picture region compared in full: Lowry's TEXTDISP.BIN, Inufuto's
+  Aerial.bin, Isizu's Scramble Attacker (8255) and a test ROM that fills
+  VRAM $C000-$DFFF with the address low byte (all 176 columns lit) and
+  runs forever. Every one of the 36,960 pixels matched once one CSP
+  behaviour is accounted for: CSP shifts each row 2 pixels right. Its
+  memory.cpp draws with `dest = get_screen_buffer(y) - 30` and x from 32,
+  so the first pixel lands at buffer column 2, not 0; the rightmost 2
+  pixels of row y spill into columns 0-1 of row y-1 (the DIB is bottom-up)
+  and the last row's first 2 pixels are never written. That is a defect in
+  CSP's renderer, not in the VRAM mapping: the pattern ROM's VRAM bytes
+  match our core's 176x226 picture at every pixel with zero exception, and
+  CSP's capture is exactly that picture shifted 2 pixels with that wrap.
+  The remaining 16 rows of our window (lines 210-225) lie outside CSP's
+  210-line picture, which is why our window shows more of TEXTDISP's last
+  line than CSP does. This cross-check covers the picture of four
+  programs, including program execution and 8255 setup on static screen
+  states; CSP's sound, timing and input were not compared.
 
 Not proven or not done:
 
 - No comparison against real hardware was made: no audio capture, no video
   timing measurement, no oscilloscope of the speaker. The hardware claims
   come from the schematic, the EPROM dump and the released sources.
-- No golden-output cross-check against another emulator was completed. The
-  CSP binary was tried for a screenshot comparison, but its window did not
-  load carts through the automation used, and the comparison was dropped in
-  favour of decoding the schematic and EPROM directly.
+- The eZ80TVGAME cross-check covers the picture of four programs on static
+  screens; it says nothing about sound, timing or input, and no comparison
+  against vdmgr was made. (The CSP screen offset described above is CSP's
+  own drawing offset, confirmed in its source, not a difference between
+  the two emulators' VRAM mapping.)
 - No game was played through. The six local programs ran 2,000 frames each
   (with presses scheduled by the gate); that shows the machine runs them and
   the sandbox matches the native build, not that every screen or feature was
