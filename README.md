@@ -32,8 +32,10 @@ declarations Chimera reads (buttons, machines, file types).
 Read docs/SCOPE.md for the machine and the verified hardware
 facts (raster mapping from the sync EPROM and schematic, the
 full I/O survey of all released game sources, the VRAM-read
-probe), docs/BUILDING.md for building, and AGENTS.md for the
-rules and the decisions already taken.
+probe), docs/ACCURACY.md for what is exact, modelled only as
+far as released software can tell, unmodelled or unproven,
+docs/BUILDING.md for building, and AGENTS.md for the rules and
+the decisions already taken.
 
 ## Layout
 
