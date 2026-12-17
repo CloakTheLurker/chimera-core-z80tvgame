@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "Bir kayıtlı veri dosyası uzantısıyla tanınır: .sav.",
+		"error.bad_hex": "'%1' düzgün bir Intel HEX dosyası değil (hatalı kayıt, sağlama toplamı veya kayıt türü).",
+		"error.no_file": "Projede program dosyası (.ROM/.BIN) yok.",
+		"error.not_read": "'%1' programı okunamadı.",
+		"error.too_long": "'%1' %2 bayt; bir Z80 TV Game kartuşunun olabileceğinden daha uzun (%3 bayt).",
+		"error.too_short": "'%1' boş (%2 bayt); bir Z80 TV Game program dosyası (.ROM/.BIN) $0000'da çalışan programı içerir.",
+		"setting.iochip": "G/Ç yongası",
+		"setting.iochip.about": "Orijinal Z80 TV Game'in hangi G/Ç denetleyicisiyle yapıldığı: Intel 8255 veya Zilog Z80PIO. Programlar açılışta bunları ayırt edip takılı olanı ayarlar; birkaç erken program ikisi için ayrı derlemeler halinde bulunur. İki ayar da algılayan programları aynı şekilde çalıştırır.",
+		"setting.lowpass": "Alçak geçiren filtre",
+		"setting.lowpass.about": "1 bitlik hoparlörün sesini birinci dereceden alçak geçiren filtreyle (yaklaşık 1,5 kHz) yumuşatır. Bir projenin sesini şekillendirir, dolayısıyla bir filmde kaydedilir; makinenin ham kare kenarları için kapatın.",
+		"setting.machine": "Makine",
+		"setting.machine.about": "Z80 TV Game, Bay Isizu'nun 1987'de kendi yaptığı konsol; Z80 TV Game 2 ise Alex Lowry'nin iki oyuncu uyumlu halefi. TV Game 2 her Z80 TV Game programını çalıştırır ve 1. porta 2. oyuncunun kumandasını ekler.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "Bir Z80 TV Game kartuş imajı: $0000'a yüklenen ham ikili dosya (en çok 32 KB) veya aynı programın Intel HEX dosyası (.HEX/.IHX)."
+	}
+}

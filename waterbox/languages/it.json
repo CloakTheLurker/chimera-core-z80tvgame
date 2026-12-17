@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un file di dati salvati si riconosce dall'estensione, .sav.",
+		"error.bad_hex": "'%1' non è un file Intel HEX ben formato (record, checksum o tipo di record errato).",
+		"error.no_file": "Nel progetto non c'è alcun file di programma (.ROM/.BIN).",
+		"error.not_read": "Non è stato possibile leggere il programma '%1'.",
+		"error.too_long": "'%1' misura %2 byte, più di quanto possa essere lungo una cartuccia Z80 TV Game (%3 byte).",
+		"error.too_short": "'%1' è vuoto (%2 byte); un file di programma per Z80 TV Game (.ROM/.BIN) contiene il programma che viene eseguito da $0000.",
+		"setting.iochip": "Chip di I/O",
+		"setting.iochip.about": "Con quale controller di I/O è costruito lo Z80 TV Game originale: un Intel 8255 o uno Zilog Z80PIO. I programmi li distinguono all'avvio e configurano quello presente, e alcuni primi programmi esistono in build separate per ciascuno; entrambe le impostazioni eseguono allo stesso modo i programmi che li rilevano.",
+		"setting.lowpass": "Filtro passa-basso",
+		"setting.lowpass.about": "Ammorbidisce il suono dell'altoparlante a 1 bit con un filtro passa-basso a un polo (circa 1,5 kHz). Dà forma al suono di un progetto, quindi viene registrato in un film; disattivalo per ottenere i fronti quadri grezzi della macchina.",
+		"setting.machine": "Macchina",
+		"setting.machine.about": "Lo Z80 TV Game, la console fatta in casa dal signor Isizu nel 1987, o lo Z80 TV Game 2, il successore compatibile per due giocatori di Alex Lowry. Il TV Game 2 esegue ogni programma Z80 TV Game e aggiunge il controller del giocatore 2 sulla porta 1.",
+		"slot.game": "Programma (.ROM/.BIN)",
+		"slot.game.help": "Un'immagine di cartuccia Z80 TV Game: un binario grezzo caricato a $0000 (32 KB al massimo), o lo stesso programma come file Intel HEX (.HEX/.IHX)."
+	}
+}

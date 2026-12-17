@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "file data tersimpan dikenali dari ekstensinya, .sav.",
+		"error.bad_hex": "'%1' bukan berkas Intel HEX yang valid (rekaman, checksum, atau jenis rekaman salah).",
+		"error.no_file": "Tidak ada berkas program (.ROM/.BIN) di proyek.",
+		"error.not_read": "Program '%1' tidak dapat dibaca.",
+		"error.too_long": "'%1' berukuran %2 byte, lebih panjang daripada kartrid Z80 TV Game (%3 byte).",
+		"error.too_short": "'%1' kosong (%2 byte); berkas program Z80 TV Game (.ROM/.BIN) berisi program yang berjalan di $0000.",
+		"setting.iochip": "Chip I/O",
+		"setting.iochip.about": "Pengendali I/O mana yang dipakai Z80 TV Game asli: Intel 8255 atau Zilog Z80PIO. Program membedakannya saat mulai dan menyiapkan yang terpasang, dan beberapa program lama tersedia dalam build terpisah untuk masing-masing; kedua pengaturan menjalankan program pendeteksi dengan hasil sama.",
+		"setting.lowpass": "Filter lolos-rendah",
+		"setting.lowpass.about": "Melembutkan suara speaker 1 bit dengan filter lolos-rendah satu kutub (sekitar 1,5 kHz). Ini membentuk suara proyek sehingga film merekamnya; matikan untuk tepi gelombang persegi mentah mesin.",
+		"setting.machine": "Mesin",
+		"setting.machine.about": "Z80 TV Game, konsol buatan sendiri Mr. Isizu tahun 1987, atau Z80 TV Game 2, penerus ramah dua pemain karya Alex Lowry. TV Game 2 menjalankan semua program Z80 TV Game dan menambahkan pengendali pemain 2 di port 1.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "Citra kartrid Z80 TV Game: biner mentah yang dimuat di $0000 (paling banyak 32 KB), atau program yang sama sebagai berkas Intel HEX (.HEX/.IHX)."
+	}
+}

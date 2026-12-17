@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "plik zapisanych danych rozpoznaje się po rozszerzeniu .sav.",
+		"error.bad_hex": "'%1' nie jest poprawnym plikiem Intel HEX (błędny rekord, suma kontrolna lub typ rekordu).",
+		"error.no_file": "W projekcie nie ma pliku programu (.ROM/.BIN).",
+		"error.not_read": "Nie udało się odczytać programu '%1'.",
+		"error.too_long": "'%1' ma %2 bajtów, więcej, niż może mieć kartridż Z80 TV Game (%3 bajtów).",
+		"error.too_short": "'%1' jest pusty (%2 bajtów); plik programu Z80 TV Game (.ROM/.BIN) zawiera program uruchamiany od $0000.",
+		"setting.iochip": "Układ I/O",
+		"setting.iochip.about": "Z jakim kontrolerem I/O zbudowano oryginalny Z80 TV Game: Intel 8255 czy Zilog Z80PIO. Programy rozróżniają je przy starcie i konfigurują obecny, a kilka wczesnych programów istnieje w osobnych wersjach dla każdego z nich; oba ustawienia uruchamiają rozpoznające programy tak samo.",
+		"setting.lowpass": "Filtr dolnoprzepustowy",
+		"setting.lowpass.about": "Złagadza dźwięk 1-bitowego głośnika filtrem dolnoprzepustowym pierwszego rzędu (około 1,5 kHz). Kształtuje dźwięk projektu, więc jest zapisywany w filmie; wyłącz go, aby usłyszeć surowe krawędzie fali prostokątnej maszyny.",
+		"setting.machine": "Maszyna",
+		"setting.machine.about": "Z80 TV Game, domowej roboty konsola pana Isizu z 1987 roku, albo Z80 TV Game 2, zgodny dwuosobowy następca Alexa Lowry'ego. TV Game 2 uruchamia każdy program Z80 TV Game i dodaje kontroler gracza 2 na porcie 1.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "Obraz kartridża Z80 TV Game: surowy plik binarny ładowany pod $0000 (co najwyżej 32 KB) lub ten sam program jako plik Intel HEX (.HEX/.IHX)."
+	}
+}

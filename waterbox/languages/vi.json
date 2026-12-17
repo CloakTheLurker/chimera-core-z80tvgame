@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "một tệp dữ liệu lưu được nhận biết qua phần mở rộng của nó, .sav.",
+		"error.bad_hex": "'%1' không phải là tệp Intel HEX hợp lệ (bản ghi, tổng kiểm tra hoặc loại bản ghi sai).",
+		"error.no_file": "Không có tệp chương trình (.ROM/.BIN) nào trong dự án.",
+		"error.not_read": "Không thể đọc chương trình '%1'.",
+		"error.too_long": "'%1' có %2 byte, dài hơn mức một hộp mực Z80 TV Game có thể có (%3 byte).",
+		"error.too_short": "'%1' trống (%2 byte); tệp chương trình Z80 TV Game (.ROM/.BIN) chứa chương trình chạy từ $0000.",
+		"setting.iochip": "Chip vào/ra",
+		"setting.iochip.about": "Bộ điều khiển vào/ra nào được dùng trong Z80 TV Game gốc: Intel 8255 hay Zilog Z80PIO. Các chương trình phân biệt chúng khi khởi động và thiết lập cái đang có, và một số chương trình sớm có bản dựng riêng cho từng loại; cả hai thiết lập đều chạy các chương trình tự nhận diện giống nhau.",
+		"setting.lowpass": "Bộ lọc thông thấp",
+		"setting.lowpass.about": "Làm dịu âm thanh loa 1 bit bằng bộ lọc thông thấp một cực (khoảng 1,5 kHz). Nó định hình âm thanh của dự án nên phim có ghi lại; hãy tắt nó để nghe các cạnh sóng vuông thô của máy.",
+		"setting.machine": "Máy",
+		"setting.machine.about": "Z80 TV Game là máy chơi game tự chế của ông Isizu năm 1987, còn Z80 TV Game 2 là phiên bản kế nhiệm tương thích hai người chơi của Alex Lowry. TV Game 2 chạy mọi chương trình Z80 TV Game và thêm tay cầm của người chơi 2 vào cổng 1.",
+		"slot.game": "Chương trình (.ROM/.BIN)",
+		"slot.game.help": "Ảnh hộp mực Z80 TV Game: tệp nhị phân thô được nạp tại $0000 (tối đa 32 KB), hoặc cùng chương trình đó dưới dạng tệp Intel HEX (.HEX/.IHX)."
+	}
+}

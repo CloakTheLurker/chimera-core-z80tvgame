@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un archivo de datos guardados se reconoce por su extensión, .sav.",
+		"error.bad_hex": "'%1' no es un archivo Intel HEX válido (registro, suma de comprobación o tipo de registro incorrecto).",
+		"error.no_file": "No hay ningún archivo de programa (.ROM/.BIN) en el proyecto.",
+		"error.not_read": "No se ha podido leer el programa '%1'.",
+		"error.too_long": "'%1' ocupa %2 bytes, más de lo que puede ocupar un cartucho de Z80 TV Game (%3 bytes).",
+		"error.too_short": "'%1' está vacío (%2 bytes); un archivo de programa de Z80 TV Game (.ROM/.BIN) contiene el programa que se ejecuta desde $0000.",
+		"setting.iochip": "Chip de E/S",
+		"setting.iochip.about": "Con qué controlador de E/S está construido el Z80 TV Game original: un Intel 8255 o un Zilog Z80PIO. Los programas los distinguen al arrancar y configuran el que está presente, y unos pocos programas antiguos existen en compilaciones separadas para cada uno; cualquiera de los dos ajustes ejecuta igual los programas que los detectan.",
+		"setting.lowpass": "Filtro de paso bajo",
+		"setting.lowpass.about": "Suaviza el sonido del altavoz de 1 bit con un filtro de paso bajo de un polo (unos 1,5 kHz). Da forma al sonido de un proyecto, por lo que se graba en una película; desactívelo para obtener los flancos cuadrados puros de la máquina.",
+		"setting.machine": "Máquina",
+		"setting.machine.about": "El Z80 TV Game, la consola casera de 1987 del Sr. Isizu, o el Z80 TV Game 2, el sucesor compatible para dos jugadores de Alex Lowry. El TV Game 2 ejecuta todos los programas de Z80 TV Game y añade el mando del jugador 2 en el puerto 1.",
+		"slot.game": "Programa (.ROM/.BIN)",
+		"slot.game.help": "Una imagen de cartucho de Z80 TV Game: un binario puro cargado en $0000 (32 KB como máximo), o el mismo programa como archivo Intel HEX (.HEX/.IHX)."
+	}
+}

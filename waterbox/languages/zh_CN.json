@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "存档数据文件通过其扩展名 .sav 识别。",
+		"error.bad_hex": "“%1”不是格式正确的 Intel HEX 文件（记录、校验和或记录类型错误）。",
+		"error.no_file": "项目中没有程序文件（.ROM/.BIN）。",
+		"error.not_read": "无法读取程序“%1”。",
+		"error.too_long": "“%1”大小为 %2 字节，超过了 Z80 TV Game 卡带允许的长度（%3 字节）。",
+		"error.too_short": "“%1”为空（%2 字节）；Z80 TV Game 程序文件（.ROM/.BIN）包含从 $0000 开始运行的程序。",
+		"setting.iochip": "I/O 芯片",
+		"setting.iochip.about": "原版 Z80 TV Game 使用哪种 I/O 控制器：Intel 8255 或 Zilog Z80PIO。程序在启动时会区分它们并设置现有的那个，少数早期程序为两种芯片分别提供编译版本；无论哪种设置，能自动检测的程序运行结果都相同。",
+		"setting.lowpass": "低通滤波器",
+		"setting.lowpass.about": "用一阶低通滤波器（约 1.5 kHz）柔化 1 位扬声器的声音。它会影响项目的声音，因此会被录像记录；关闭它可听到机器原始的方波边沿。",
+		"setting.machine": "机器",
+		"setting.machine.about": "Z80 TV Game 是石津先生 1987 年自制的游戏机；Z80 TV Game 2 是 Alex Lowry 的两人兼容后继机型。TV Game 2 能运行所有 Z80 TV Game 程序，并在端口 1 增加玩家 2 的手柄。",
+		"slot.game": "程序（.ROM/.BIN）",
+		"slot.game.help": "Z80 TV Game 卡带映像：加载到 $0000 的原始二进制文件（最大 32 KB），或同一程序的 Intel HEX 文件（.HEX/.IHX）。"
+	}
+}

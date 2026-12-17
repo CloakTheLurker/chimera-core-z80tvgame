@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un fitxer de dades desades s'identifica per la seua extensió, .sav.",
+		"error.bad_hex": "'%1' no és un fitxer Intel HEX ben format (registre, suma de verificació o tipus de registre incorrecte).",
+		"error.no_file": "No hi ha cap fitxer de programa (.ROM/.BIN) al projecte.",
+		"error.not_read": "No s'ha pogut llegir el programa '%1'.",
+		"error.too_long": "'%1' fa %2 bytes, més del que pot ocupar un cartutx de Z80 TV Game (%3 bytes).",
+		"error.too_short": "'%1' és buit (%2 bytes); un fitxer de programa Z80 TV Game (.ROM/.BIN) conté el programa que s'executa a $0000.",
+		"setting.iochip": "Xip d'E/S",
+		"setting.iochip.about": "Amb quin controlador d'E/S està construït l'original Z80 TV Game: un Intel 8255 o un Zilog Z80PIO. Els programes els distingeixen en arrencar i configuren el que hi ha, i uns quants programes antics existeixen en compilacions separades per a cadascun; qualsevol dels dos ajustos executa igual els programes que els detecten.",
+		"setting.lowpass": "Filtre de pas baix",
+		"setting.lowpass.about": "Suavitza el so de l'altaveu d'1 bit amb un filtre de pas baix d'un pol (uns 1,5 kHz). Dóna forma al so d'un projecte, de manera que una pel·lícula el registra; desactiveu-lo per obtenir els flancs quadrats purs de la màquina.",
+		"setting.machine": "Màquina",
+		"setting.machine.about": "El Z80 TV Game, la consola casolana de 1987 del Sr. Isizu, o el Z80 TV Game 2, el successor compatible per a dos jugadors d'Alex Lowry. El TV Game 2 executa tots els programes del Z80 TV Game i afegeix el comandament del jugador 2 al port 1.",
+		"slot.game": "Programa (.ROM/.BIN)",
+		"slot.game.help": "Una imatge de cartutx Z80 TV Game: un binari pur carregat a $0000 (32 KB com a màxim), o el mateix programa com a fitxer Intel HEX (.HEX/.IHX)."
+	}
+}

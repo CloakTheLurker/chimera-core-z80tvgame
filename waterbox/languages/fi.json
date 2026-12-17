@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "tallennustiedosto tunnistetaan päätteestään, .sav.",
+		"error.bad_hex": "'%1' ei ole kelvollinen Intel HEX -tiedosto (virheellinen tietue, tarkistussumma tai tietuetyyppi).",
+		"error.no_file": "Projektissa ei ole ohjelmatiedostoa (.ROM/.BIN).",
+		"error.not_read": "Ohjelmaa '%1' ei voitu lukea.",
+		"error.too_long": "'%1' on %2 tavua, pidempi kuin Z80 TV Game -patruuna voi olla (%3 tavua).",
+		"error.too_short": "'%1' on tyhjä (%2 tavua); Z80 TV Game -ohjelmatiedosto (.ROM/.BIN) sisältää ohjelman, joka suoritetaan kohdasta $0000.",
+		"setting.iochip": "I/O-piiri",
+		"setting.iochip.about": "Millä I/O-ohjaimella alkuperäinen Z80 TV Game on rakennettu: Intel 8255 vai Zilog Z80PIO. Ohjelmat erottavat ne käynnistyksessä ja määrittävät läsnä olevan, ja muutamia vanhoja ohjelmia on erillisinä käännöksinä kummallekin; kumpikin asetus suorittaa tunnistavat ohjelmat samalla tavalla.",
+		"setting.lowpass": "Alipäästösuodatin",
+		"setting.lowpass.about": "Pehmentää 1-bittisen kaiuttimen ääntä ensimmäisen asteen alipäästösuodattimella (noin 1,5 kHz). Se muokkaa projektin ääntä, joten elokuva tallentaa sen; kytke se pois, jos haluat koneen raa'at neliöreunat.",
+		"setting.machine": "Kone",
+		"setting.machine.about": "Z80 TV Game, herra Isizun vuonna 1987 kotitekoisesti rakentama konsoli, tai Z80 TV Game 2, Alex Lowryn kaksinpeliä tukeva jatkaja. TV Game 2 suorittaa kaikki Z80 TV Game -ohjelmat ja lisää pelaajan 2 ohjaimen porttiin 1.",
+		"slot.game": "Ohjelma (.ROM/.BIN)",
+		"slot.game.help": "Z80 TV Game -patruunakuva: raaka binääritiedosto, joka ladataan kohtaan $0000 (enintään 32 KB), tai sama ohjelma Intel HEX -tiedostona (.HEX/.IHX)."
+	}
+}

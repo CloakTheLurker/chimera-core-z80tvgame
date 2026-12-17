@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "un fișier de date salvate se recunoaște după extensia lui, .sav.",
+		"error.bad_hex": "'%1' nu este un fișier Intel HEX valid (înregistrare, sumă de control sau tip de înregistrare greșite).",
+		"error.no_file": "Nu există niciun fișier de program (.ROM/.BIN) în proiect.",
+		"error.not_read": "Programul '%1' nu a putut fi citit.",
+		"error.too_long": "'%1' are %2 octeți, mai mult decât poate avea un cartuș Z80 TV Game (%3 octeți).",
+		"error.too_short": "'%1' este gol (%2 octeți); un fișier de program Z80 TV Game (.ROM/.BIN) conține programul care rulează de la $0000.",
+		"setting.iochip": "Cip de I/E",
+		"setting.iochip.about": "Cu ce controler de I/E este construit Z80 TV Game original: un Intel 8255 sau un Zilog Z80PIO. Programele le disting la pornire și îl configurează pe cel prezent, iar câteva programe vechi există în versiuni separate pentru fiecare; ambele setări rulează la fel programele care le detectează.",
+		"setting.lowpass": "Filtru trece-jos",
+		"setting.lowpass.about": "Netzește sunetul difuzorului de 1 bit cu un filtru trece-jos de ordinul întâi (aproximativ 1,5 kHz). Modelează sunetul unui proiect, așa că este înregistrat într-un film; dezactivați-l pentru marginile pătrate brute ale mașinii.",
+		"setting.machine": "Mașină",
+		"setting.machine.about": "Z80 TV Game, consola de casă a domnului Isizu din 1987, sau Z80 TV Game 2, succesorul compatibil pentru doi jucători al lui Alex Lowry. TV Game 2 rulează orice program Z80 TV Game și adaugă gamepadul jucătorului 2 pe portul 1.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "O imagine de cartuș Z80 TV Game: un binar brut încărcat la $0000 (cel mult 32 KB), sau același program ca fișier Intel HEX (.HEX/.IHX)."
+	}
+}

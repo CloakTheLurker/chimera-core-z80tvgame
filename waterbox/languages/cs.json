@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "Soubor uložených dat se pozná podle přípony .sav.",
+		"error.bad_hex": "'%1' není platný soubor Intel HEX (chybný záznam, kontrolní součet nebo typ záznamu).",
+		"error.no_file": "V projektu není žádný soubor programu (.ROM/.BIN).",
+		"error.not_read": "Program '%1' se nepodařilo přečíst.",
+		"error.too_long": "'%1' má %2 bajtů, což je více, než může mít kazeta Z80 TV Game (%3 bajtů).",
+		"error.too_short": "'%1' je prázdný (%2 bajtů); soubor programu Z80 TV Game (.ROM/.BIN) obsahuje program, který běží od $0000.",
+		"setting.iochip": "I/O čip",
+		"setting.iochip.about": "Kterým I/O obvodem je vybaven originální Z80 TV Game: Intel 8255 nebo Zilog Z80PIO. Programy je při startu rozlišují a nastaví ten přítomný a několik starších programů existuje ve zvláštních sestavách pro každý z nich; obě nastavení spouštějí rozpoznávající programy stejně.",
+		"setting.lowpass": "Dolní propust",
+		"setting.lowpass.about": "Zjemňuje zvuk 1bitového reproduktoru dolní propustí prvního řádu (asi 1,5 kHz). Utváří zvuk projektu, takže ho nahrává film; vypněte ji pro surové hrany čtvercových vln.",
+		"setting.machine": "Stroj",
+		"setting.machine.about": "Z80 TV Game, domácí konzole pana Isizu z roku 1987, nebo Z80 TV Game 2, kompatibilní nástupce Alexe Lowryho pro dva hráče. TV Game 2 spouští všechny programy Z80 TV Game a přidává ovladač hráče 2 na portu 1.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "Obraz kazety Z80 TV Game: surový binární soubor načtený na $0000 (nejvýše 32 KB), nebo stejný program jako soubor Intel HEX (.HEX/.IHX)."
+	}
+}

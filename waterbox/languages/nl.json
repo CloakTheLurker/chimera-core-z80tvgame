@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "een bestand met opgeslagen gegevens wordt herkend aan zijn extensie, .sav.",
+		"error.bad_hex": "'%1' is geen geldig Intel HEX-bestand (foute record, controlesom of recordtype).",
+		"error.no_file": "Er is geen programmabestand (.ROM/.BIN) in het project.",
+		"error.not_read": "Het programma '%1' kon niet worden gelezen.",
+		"error.too_long": "'%1' is %2 bytes, langer dan een Z80 TV Game-cassette kan zijn (%3 bytes).",
+		"error.too_short": "'%1' is leeg (%2 bytes); een programmabestand voor Z80 TV Game (.ROM/.BIN) bevat het programma dat bij $0000 draait.",
+		"setting.iochip": "I/O-chip",
+		"setting.iochip.about": "Met welke I/O-controller de originele Z80 TV Game is gebouwd: een Intel 8255 of een Zilog Z80PIO. Programma's onderscheiden ze bij het opstarten en stellen de aanwezige in, en enkele vroege programma's bestaan in aparte builds voor elk; beide instellingen draaien de herkennende programma's hetzelfde.",
+		"setting.lowpass": "Laagdoorlaatfilter",
+		"setting.lowpass.about": "Verzacht het geluid van de 1-bits luidspreker met een laagdoorlaatfilter van de eerste orde (ongeveer 1,5 kHz). Het vormt het geluid van een project, dus een film neemt het op; zet het uit voor de ruwe blokgolfranden van de machine.",
+		"setting.machine": "Machine",
+		"setting.machine.about": "De Z80 TV Game, de zelfgebouwde console van meneer Isizu uit 1987, of de Z80 TV Game 2, Alex Lowry's tweespeler-compatibele opvolger. De TV Game 2 draait elk Z80 TV Game-programma en voegt het bedieningspaneel van speler 2 toe op poort 1.",
+		"slot.game": "Programma (.ROM/.BIN)",
+		"slot.game.help": "Een Z80 TV Game-cassette-afbeelding: een ruw binair bestand geladen bij $0000 (hoogstens 32 KB), of hetzelfde programma als Intel HEX-bestand (.HEX/.IHX)."
+	}
+}

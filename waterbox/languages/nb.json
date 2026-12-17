@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "en fil med lagrede data kjennes igjen på filendelsen, .sav.",
+		"error.bad_hex": "'%1' er ikke en gyldig Intel HEX-fil (feil post, kontrollsum eller posttype).",
+		"error.no_file": "Det er ingen programfil (.ROM/.BIN) i prosjektet.",
+		"error.not_read": "Programmet '%1' kunne ikke leses.",
+		"error.too_long": "'%1' er %2 byte, lengre enn en Z80 TV Game-kassett kan være (%3 byte).",
+		"error.too_short": "'%1' er tomt (%2 byte); en Z80 TV Game-programfil (.ROM/.BIN) inneholder programmet som kjører fra $0000.",
+		"setting.iochip": "I/O-brikke",
+		"setting.iochip.about": "Hvilken I/O-kontroller det opprinnelige Z80 TV Game er bygget med: en Intel 8255 eller en Zilog Z80PIO. Programmer skiller dem ved oppstart og setter opp den som er der, og noen få tidlige programmer finnes i egne bygg for hver; begge innstillingene kjører de gjenkjennende programmene likt.",
+		"setting.lowpass": "Lavpassfilter",
+		"setting.lowpass.about": "Mykner 1-bits høyttalerlyden med et lavpassfilter av første orden (ca. 1,5 kHz). Det former lyden i et prosjekt, så en film tar det opp; slå det av for maskinens rå firkantkanter.",
+		"setting.machine": "Maskin",
+		"setting.machine.about": "Z80 TV Game, hr. Isizus hjemmebyde konsoll fra 1987, eller Z80 TV Game 2, Alex Lowrys tospiller-kompatible etterfølger. TV Game 2 kjører alle Z80 TV Game-programmer og legger til spiller 2s håndkontroller på port 1.",
+		"slot.game": "Program (.ROM/.BIN)",
+		"slot.game.help": "Et Z80 TV Game-kassettbilde: en rå binærfil lastet inn ved $0000 (høyst 32 KB), eller samme program som en Intel HEX-fil (.HEX/.IHX)."
+	}
+}

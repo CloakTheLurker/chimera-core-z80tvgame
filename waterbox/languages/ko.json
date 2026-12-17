@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "저장 데이터 파일은 확장자 .sav로 알아봅니다.",
+		"error.bad_hex": "'%1'은(는) 올바른 Intel HEX 파일이 아닙니다(레코드, 체크섬 또는 레코드 종류가 잘못됨).",
+		"error.no_file": "프로젝트에 프로그램 파일(.ROM/.BIN)이 없습니다.",
+		"error.not_read": "프로그램 '%1'을(를) 읽을 수 없습니다.",
+		"error.too_long": "'%1'의 크기는 %2바이트로, Z80 TV Game 카트리지가 가질 수 있는 최대 크기(%3바이트)를 초과합니다.",
+		"error.too_short": "'%1'이(가) 비어 있습니다(%2바이트). Z80 TV Game 프로그램 파일(.ROM/.BIN)에는 $0000에서 실행되는 프로그램이 들어 있습니다.",
+		"setting.iochip": "I/O 칩",
+		"setting.iochip.about": "원래 Z80 TV Game에 어떤 I/O 컨트롤러가 들어 있는지 선택합니다: Intel 8255 또는 Zilog Z80PIO. 프로그램은 시작 시 둘을 구별해 장착된 쪽을 설정하며, 일부 초기 프로그램은 각각 별도의 빌드로 존재합니다. 어느 설정이든 구별하는 프로그램은 똑같이 실행됩니다.",
+		"setting.lowpass": "저역 통과 필터",
+		"setting.lowpass.about": "1비트 스피커 소리를 1차 저역 통과 필터(약 1.5 kHz)로 부드럽게 합니다. 프로젝트의 소리를 형성하므로 무비에도 기록됩니다. 기기의 원래 구형파 가장자리를 들으려면 끄세요.",
+		"setting.machine": "기기",
+		"setting.machine.about": "Z80 TV Game은 이시즈 씨가 1987년에 직접 만든 콘솔이고, Z80 TV Game 2는 Alex Lowry의 2인 호환 후속 기종입니다. TV Game 2는 모든 Z80 TV Game 프로그램을 실행하며 포트 1에 플레이어 2의 패드를 더합니다.",
+		"slot.game": "프로그램(.ROM/.BIN)",
+		"slot.game.help": "Z80 TV Game 카트리지 이미지: $0000에 로드되는 원시 바이너리(최대 32 KB), 또는 같은 프로그램의 Intel HEX 파일(.HEX/.IHX)."
+	}
+}

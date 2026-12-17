@@ -1,0 +1,18 @@
+{
+	"texts": {
+		"common.a_saved_data_file_is_identified": "セーブデータのファイルは、拡張子 .sav で識別されます。",
+		"error.bad_hex": "「%1」は正しい形式の Intel HEX ファイルではありません（レコード、チェックサム、またはレコード種別が不正です）。",
+		"error.no_file": "プロジェクトにプログラムファイル（.ROM/.BIN）がありません。",
+		"error.not_read": "プログラム「%1」を読み込めませんでした。",
+		"error.too_long": "「%1」は%2バイトで、Z80 TV Game のカートリッジとして許容される長さ（%3バイト）を超えています。",
+		"error.too_short": "「%1」は空です（%2バイト）。Z80 TV Game のプログラムファイル（.ROM/.BIN）には、$0000から実行されるプログラムを格納します。",
+		"setting.iochip": "I/O チップ",
+		"setting.iochip.about": "元の Z80 TV Game に使われている I/O コントローラーを選びます: Intel 8255 か Zilog Z80PIO です。プログラムは起動時に両者を見分けて実装されている方を設定し、初期の一部のプログラムはそれぞれ専用のビルドがあります。どちらの設定でも、見分けるプログラムは同じように動作します。",
+		"setting.lowpass": "ローパスフィルター",
+		"setting.lowpass.about": "1ビットのスピーカー音を一次のローパスフィルター（約1.5 kHz）で柔らかくします。プロジェクトの音を形作るため、ムービーにも記録されます。マシンの生の矩形波のエッジを聞くにはオフにしてください。",
+		"setting.machine": "マシン",
+		"setting.machine.about": "Z80 TV Game は石津氏が1987年に自作したコンソール、Z80 TV Game 2 は Alex Lowry 氏による2人互換の後継機です。TV Game 2 はすべての Z80 TV Game プログラムを実行でき、ポート1にプレイヤー2のパッドを追加します。",
+		"slot.game": "プログラム（.ROM/.BIN）",
+		"slot.game.help": "Z80 TV Game のカートリッジイメージ: $0000に読み込まれる生のバイナリ（最大32 KB）、または同じプログラムの Intel HEX ファイル（.HEX/.IHX）。"
+	}
+}
